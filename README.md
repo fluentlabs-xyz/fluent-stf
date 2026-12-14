@@ -1,5 +1,7 @@
 # Fluent RSP: Technical Architecture and Security Model
 
+Offline regression tests and native/SP1 benchmarks: [STF benchmark suite](benchmarks/stf/README.md), using [checked-in block witnesses](fixtures/stf/README.md).
+
 ## 1. Introduction: A Hybrid Optimistic Rollup
 
 Blockchain scaling (L2 rollups) has long been constrained by a trilemma: **throughput**, **L1 verification cost**, and **security (trustlessness)**.

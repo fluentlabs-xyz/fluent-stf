@@ -18,9 +18,9 @@ fn main() -> Result<()> {
     ensure!(!args.output.exists(), "output already exists");
     let t = Instant::now();
     let fixture = Fixture::load(&fixture::root().join(&args.fixture))?;
-    let input = fixture.input()?;
     let loading_ms = t.elapsed().as_secs_f64() * 1000.;
     let t = Instant::now();
+    let input = shared::decode(&fixture.bytes)?;
     let (header, bridge) = shared::execute(input)?;
     let execution_ms = t.elapsed().as_secs_f64() * 1000.;
     fixture.expected.check(&header, &bridge)?;

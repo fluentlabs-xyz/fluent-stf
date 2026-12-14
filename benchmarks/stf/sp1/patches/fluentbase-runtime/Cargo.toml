@@ -1,0 +1,89 @@
+# Vendored from fluentbase v1.5.1; see ../README.md.
+[package]
+name = "fluentbase-runtime"
+version = "1.5.1"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies.amcl]
+version = "^1.0.2"
+default-features = false
+features = ["bls381"]
+package = "snowbridge-amcl"
+
+[dependencies.blake3]
+version = "^1.5.4"
+default-features = false
+features = []
+
+[dependencies.bytemuck]
+version = "^1.10.1"
+default-features = false
+features = ["derive"]
+
+[dependencies.fluentbase-types]
+version = "^1.5.1"
+default-features = false
+features = []
+git = "https://github.com/fluentlabs-xyz/fluentbase"
+tag = "v1.5.1"
+
+[dependencies.k256]
+version = "^0.13.1"
+default-features = false
+features = ["ecdsa"]
+
+[dependencies.metrics]
+version = "^0.24.3"
+default-features = false
+features = []
+optional = true
+
+[dependencies.num]
+version = "^0.4.3"
+default-features = true
+features = []
+
+[dependencies.p256]
+version = "^0.13"
+default-features = false
+features = ["ecdsa"]
+
+[dependencies.rwasm]
+version = "^0.7.2"
+default-features = false
+features = []
+
+[dependencies.schnellru]
+version = "^0.2"
+default-features = true
+features = []
+
+[dependencies.sha2]
+version = "^0.10.9"
+default-features = false
+features = []
+
+[dependencies.sp1-curves]
+version = "=5.2.4"
+default-features = true
+features = []
+
+[dependencies.tiny-keccak]
+version = "^2.0.2"
+default-features = true
+features = ["keccak"]
+
+[dependencies.wasmparser]
+version = "^0.100"
+default-features = false
+features = []
+package = "wasmparser-nostd"
+
+[features]
+debug-print = []
+default = ["std"]
+rwasm = []
+std = ["dep:metrics", "rwasm/std", "fluentbase-types/std"]
+wasmtime = ["rwasm/wasmtime"]

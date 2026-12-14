@@ -288,7 +288,7 @@ fn build(
     });
     header.requests_hash = Some(execution.result.requests.requests_hash());
     ensure!(
-        execution.result.receipts.iter().all(|r| r.status() == !revert),
+        execution.result.receipts.iter().all(|r| r.status() != revert),
         "unexpected receipt status in {name}"
     );
     let input = ClientExecutorInput {
@@ -322,10 +322,10 @@ fn build(
     let after = post.state_trie.get_rlp::<TrieAccount>(keccak256(sender).as_slice())?.unwrap();
     ensure!(after.nonce == tx_count as u64, "sender nonce mismatch");
     ensure!(
-        after.balance
-            == U256::from(FUNDING)
-                - U256::from(tx_count as u64 * if contract { 0 } else { 1000 })
-                - U256::from(header.gas_used) * U256::from(2_000_000_000u64),
+        after.balance ==
+            U256::from(FUNDING) -
+                U256::from(tx_count as u64 * if contract { 0 } else { 1000 }) -
+                U256::from(header.gas_used) * U256::from(2_000_000_000u64),
         "independent sender balance mismatch"
     );
     let mut checks =
