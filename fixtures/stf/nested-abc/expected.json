@@ -1,0 +1,30 @@
+{
+  "name": "nested-abc",
+  "description": "Deterministic synthetic Fluent mainnet block: nested-abc",
+  "synthetic": true,
+  "chain_id": 25363,
+  "transactions": 1,
+  "input_sha256": "65bfb9cb507d5d6dca4052c4600e57abe762d7591ba25875b80b464c5c0ca9cb",
+  "post_state_sha256": "c5800c46a4d8797b6ac761e31a195f646edd6441d210a61a00ad86658fd9c8e1",
+  "parent_hash": "0xcd2b5bcce01e7a04c70a05cc1031f222a89ffc83736adf78c47c65858c543c27",
+  "block_hash": "0xca8920826a93f2c51f312a78a60822af1a075a07082c7690878bcd81fa295c76",
+  "state_root": "0xa797b74d60709b4b1f99a71dec2b418bd2ece38ed02e87e31f760529534c8448",
+  "receipts_root": "0x07abbf8af453adad4d550114e5beff3526e0d4296f070ee9b712d839a4c32ed4",
+  "gas_used": 32087,
+  "withdrawal_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "deposit_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "storage": [
+    {
+      "address": "0x00000000000000000000000000000000000000a1",
+      "slot": "0x0",
+      "value": "0x4"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "0x1a642f0e3c3af545e7acbd38b07251b3990914f1",
+      "balance": "0x8ac6e8a6dd6eb400",
+      "nonce": 1
+    }
+  ]
+}

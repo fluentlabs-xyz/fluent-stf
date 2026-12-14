@@ -1,0 +1,29 @@
+{
+  "name": "transfer-100",
+  "description": "Deterministic synthetic Fluent mainnet block: transfer-100",
+  "synthetic": true,
+  "chain_id": 25363,
+  "transactions": 100,
+  "input_sha256": "b97df103908fce6e108ca37285c4eb950ab43a82e7b989a7e77ca68ccc31463e",
+  "post_state_sha256": "0933e1c6ccda4b1d3ba5af12ae739945f99177a7a4089a0ac19137a8fc9c7b20",
+  "parent_hash": "0xe4b8731cae1d553943ca8922c88c42d1434a8b4a509b9260dddfa7e71241679b",
+  "block_hash": "0x93c80dffe48490ef5dd5187fb6ce64085cf506168e4f375da1424381da28eb8a",
+  "state_root": "0x78fe7a226adcc4afa48ce4de35852ab106f439cb5173cc1d611b1b0e7e9aedc8",
+  "receipts_root": "0x1791a906694ab81ca2ed7dfbcdf1e3a455be98536e167ece99e492b01ba7368d",
+  "gas_used": 2100000,
+  "withdrawal_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "deposit_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "storage": [],
+  "accounts": [
+    {
+      "address": "0x1a642f0e3c3af545e7acbd38b07251b3990914f1",
+      "balance": "0x8ab83723d5d7f960",
+      "nonce": 100
+    },
+    {
+      "address": "0x00000000000000000000000000000000000000d1",
+      "balance": "0x186a0",
+      "nonce": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "storage-write",
+  "description": "Deterministic synthetic Fluent mainnet block: storage-write",
+  "synthetic": true,
+  "chain_id": 25363,
+  "transactions": 1,
+  "input_sha256": "a0e489f0807859be586b8f79989d54ce047c198d7f6d951b91cc26d3d7296ffb",
+  "post_state_sha256": "cf914deb4ee9b469d7e3089028b19c2761ba0fb9dc2c75c50418773cb48302e6",
+  "parent_hash": "0x4450e69682352121f9afd97a57227ffafc8747bdb56caaddac52ac7ad52e899e",
+  "block_hash": "0x4a22fe44819b5694f1f8ce175ce460f84a8252b24b4046decb01f331ccd8b015",
+  "state_root": "0x3f183fa3f0cb999d44ca7df0c001548847fe0c15eac2a8b2f809cfb170aabd65",
+  "receipts_root": "0x79a41645be99b35d7f469ce5736a1b6cf7b50ddc782d22af059e5d28110cc909",
+  "gas_used": 26006,
+  "withdrawal_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "deposit_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "storage": [
+    {
+      "address": "0x00000000000000000000000000000000000000a1",
+      "slot": "0x0",
+      "value": "0x2a"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "0x1a642f0e3c3af545e7acbd38b07251b3990914f1",
+      "balance": "0x8ac6f3b68d1f4800",
+      "nonce": 1
+    }
+  ]
+}

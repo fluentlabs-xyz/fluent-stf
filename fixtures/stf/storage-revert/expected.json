@@ -1,0 +1,30 @@
+{
+  "name": "storage-revert",
+  "description": "Deterministic synthetic Fluent mainnet block: storage-revert",
+  "synthetic": true,
+  "chain_id": 25363,
+  "transactions": 1,
+  "input_sha256": "da943398a1b668c65540c8e4223d66db14015cdd9a14e9784b507841fbaa899f",
+  "post_state_sha256": "3c0a0fc27b9abd07234f05deba9348b8312608e013fb9fedcb85671ac6e18ba4",
+  "parent_hash": "0xad9ff7922bd94fa7aa8bcd15fc03fa8c2da931812381fe45162494c8711effdf",
+  "block_hash": "0xc5d2040bfe00ce0c904c74d6a6c8866a0fc60230e2639df22f45fbbc93dd8658",
+  "state_root": "0xb97af258d6c91b52a00a9d1c55bc275d2ed1321dd0873195cff4dc020d685f69",
+  "receipts_root": "0x6954c6f7c85f209fde09212d9ae4a42ea238f29a74184490a6a1650c6789b914",
+  "gas_used": 26012,
+  "withdrawal_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "deposit_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "storage": [
+    {
+      "address": "0x00000000000000000000000000000000000000a1",
+      "slot": "0x0",
+      "value": "0x7"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "0x1a642f0e3c3af545e7acbd38b07251b3990914f1",
+      "balance": "0x8ac6f3b3c1ddd000",
+      "nonce": 1
+    }
+  ]
+}

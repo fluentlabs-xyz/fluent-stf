@@ -12,6 +12,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  offline-stf:
+    name: "Offline Fluent STF fixtures"
+    runs-on: ubuntu-amd64-8core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Replay checked-in blocks and reject invalid witnesses
+        run: cargo test --locked -p fluent-stf-benchmarks -p rsp-client-executor -p rsp-mpt
+
   lock-files:
     name: "Check lock files"
     runs-on: ubuntu-amd64-8core

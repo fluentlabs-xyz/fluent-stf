@@ -1,0 +1,30 @@
+{
+  "name": "rwasm-storage",
+  "description": "Deterministic synthetic Fluent mainnet block: rwasm-storage",
+  "synthetic": true,
+  "chain_id": 25363,
+  "transactions": 1,
+  "input_sha256": "9c951c9550cddb8771717128da6eb0dfd7d1e48711ae3e2cd02f355d05df5115",
+  "post_state_sha256": "8b72ef4ef07885045d9216552276013464014a9f81eef8f95a10b3022c66d37d",
+  "parent_hash": "0x36a8fe2a7e467041575dba1073e578ebf7b47b66644563f49688eb93e018afb2",
+  "block_hash": "0x831220de2d412806dd4450ec9a2155ec7f94f82361ee6dc413d351e48d230e9d",
+  "state_root": "0xe416a5fb0267a18f9652c6092ff7245710a51a3b724515b37e438a14f8e52079",
+  "receipts_root": "0x1351c87b3ad323f8a5a263e501dd765ebfa3b482cba78e9e934e4b7c96368db9",
+  "gas_used": 26053,
+  "withdrawal_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "deposit_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "storage": [
+    {
+      "address": "0x00000000000000000000000000000000000000a1",
+      "slot": "0x0",
+      "value": "0x2a"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "0x1a642f0e3c3af545e7acbd38b07251b3990914f1",
+      "balance": "0x8ac6f3a0aa491c00",
+      "nonce": 1
+    }
+  ]
+}

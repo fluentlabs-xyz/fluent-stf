@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "benchmarks/stf",
     "bin/proxy",
     "crates/executor/client",
     "crates/executor/host",

@@ -1,0 +1,61 @@
+[package]
+name = "fluent-stf-benchmarks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = ["mainnet"]
+mainnet = ["rsp-client-executor/mainnet", "fluent-stf-primitives/mainnet"]
+generate = ["dep:alloy-signer", "dep:alloy-signer-local", "dep:wat", "dep:rwasm", "dep:fluentbase-types", "dep:fluentbase-sdk", "dep:fluentbase-evm"]
+sp1 = ["dep:sp1-sdk", "dep:tokio"]
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_with.workspace = true
+serde_json.workspace = true
+bincode.workspace = true
+sha2 = "0.10.9"
+hex.workspace = true
+clap.workspace = true
+rsp-client-executor = { workspace = true, default-features = false }
+fluent-stf-primitives = { workspace = true, default-features = false }
+rsp-mpt.workspace = true
+reth-chainspec.workspace = true
+reth-evm.workspace = true
+reth-trie.workspace = true
+reth-primitives-traits.workspace = true
+reth-ethereum-primitives.workspace = true
+alloy-primitives.workspace = true
+alloy-consensus.workspace = true
+alloy-network.workspace = true
+alloy-eips.workspace = true
+alloy-rlp.workspace = true
+revm.workspace = true
+alloy-signer = { workspace = true, optional = true }
+alloy-signer-local = { workspace = true, optional = true }
+wat = { version = "1.248", optional = true }
+rwasm = { version = "=0.7.2", optional = true }
+fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v1.5.1", default-features = false, optional = true }
+fluentbase-sdk = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v1.5.1", default-features = false, optional = true }
+sp1-sdk = { workspace = true, optional = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"], optional = true }
+
+[[bin]]
+name = "generate-stf-fixtures"
+path = "src/bin/generate.rs"
+required-features = ["generate"]
+
+[[bin]]
+name = "stf-native-bench"
+path = "src/bin/native.rs"
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies.fluentbase-evm]
+git = "https://github.com/fluentlabs-xyz/fluentbase"
+tag = "v1.5.1"
+optional = true
