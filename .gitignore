@@ -67,3 +67,5 @@ __pycache__/
 # Offline STF golden metadata is source-controlled.
 !fixtures/stf/**/expected.json
 /artifacts/stf-bench/
+
+!benchmarks/stf/results/*.json

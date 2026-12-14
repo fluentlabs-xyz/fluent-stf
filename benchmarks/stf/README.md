@@ -68,3 +68,42 @@ may resolve newer compatible SP1 internal crates than its pinned facade; both
 lock files and the circuit version are recorded rather than inferred from the
 facade version. Small synthetic blocks establish correctness and fixed costs;
 they do not establish production throughput.
+
+## Local measurements: 14 December 2026
+
+Apple M5 Max, 48 GiB RAM, 18 logical CPUs; Rayon/Tokio pools set to 8, one
+core/splicing/recursion proving worker per stage. Implementation revision
+`155863246ea9f4e091b20f4b0e229d3f3b305e47`; both dependency locks and the ELF hash
+are included in the [raw report](results/2026-12-14-m5-max.json).
+Native values are medians of three fresh processes; SP1 values are single samples.
+
+| Block | Native execution (ms) | SP1 RV64 execution (ms) | SP1 instructions (millions) | Compressed proving (s) |
+| --- | ---: | ---: | ---: | ---: |
+| empty | 0.165 | 433.3 | 0.877 | 373.5 |
+| transfer-1 | 0.239 | 441.7 | 1.279 | not measured |
+| transfer-10 | 1.017 | 488.6 | 2.913 | 422.4 |
+| transfer-100 | 8.730 | 1030.5 | 18.687 | not measured |
+| storage-write | 6.250 | 3696.4 | 234.627 | not measured |
+| storage-revert | 6.074 | 3654.5 | 234.597 | not measured |
+| nested-abc | 6.482 | 3759.9 | 241.395 | not measured |
+| rwasm-storage | 0.266 | 422.0 | 1.584 | 414.9 |
+
+All eight blocks match the native golden outputs. The three proof rows are real
+compressed CPU proofs, each saved and independently verified in a fresh process;
+verification took about 27 ms, and changing the public statement was rejected.
+Full proving remains available for every case through `make bench`; the other
+five proving times were not measured in this validation run. For a selected run:
+
+```sh
+python3 run.py --cases empty transfer-10 rwasm-storage --samples 1 --threads 8 \
+  --output ../../artifacts/stf-bench/selected-proofs
+```
+
+Proof columns exclude SDK initialization and ELF setup/key generation, which are
+recorded separately. The guest has a 58,370,372-byte read-only ELF load segment;
+these measurements include that large program footprint. The empty proof's cost
+shows why instruction counts alone do not predict these small-block proof times.
+A one-second CPU stack sample was taken during the storage proof. Treat these
+single proof samples as a reproducible baseline, not a production throughput estimate.
+The SDK facade is 6.3.1, locked internal SP1 crates are 6.8.0, and the reported
+circuit version is v6.1.0. No production DA/KZG or Nitro work is included.
