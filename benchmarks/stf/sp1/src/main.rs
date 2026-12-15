@@ -6,7 +6,7 @@ mod shared;
 
 pub fn main() {
     let bytes = sp1_zkvm::io::read_vec();
-    let input = shared::decode(&bytes).expect("invalid STF witness encoding");
-    let (header, bridge) = shared::execute(input).expect("invalid STF block");
+    let input = shared::decode_witness(&bytes).expect("invalid STF witness encoding");
+    let (header, bridge) = shared::execute_witness(input).expect("invalid STF block");
     sp1_zkvm::io::commit_slice(&shared::public_values(&header, &bridge));
 }
