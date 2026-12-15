@@ -26,7 +26,7 @@ use crate::error::ClientError;
 /// RLP bytes; we mirror that here because the previous
 /// `reth_primitives_traits::serde_bincode_compat::Block` wrapper was removed when
 /// `reth-primitives-traits` was published to crates.io.
-mod block_rlp {
+pub(crate) mod block_rlp {
     use alloy_consensus::Block;
     use alloy_primitives::Bytes;
     use alloy_rlp::{Decodable, Encodable};
@@ -242,8 +242,17 @@ pub trait WitnessInput {
             }
         }
 
-        let bytecodes_by_hash =
-            self.bytecodes().map(|code| (code.hash_slow(), code)).collect::<HashMap<_, _>>();
+        let bytecodes_by_hash = self
+            .bytecodes()
+            .map(|code| {
+                let hash = fluentbase_verified_runtime::verified_code::verified_code_for_raw(
+                    code.original_byte_slice(),
+                )
+                .map(|code| code.hash())
+                .unwrap_or_else(|| code.hash_slow());
+                (hash, code)
+            })
+            .collect::<HashMap<_, _>>();
 
         // Verify and build block hashes
         let mut block_hashes: HashMap<u64, B256> = HashMap::with_hasher(Default::default());
