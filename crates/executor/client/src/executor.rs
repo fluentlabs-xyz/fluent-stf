@@ -56,6 +56,13 @@ where
     C: ConfigureEvm,
     C::Primitives: FromInput + BlockValidator<CS>,
 {
+    pub fn execute_witness(
+        &self,
+        witness: crate::witness::DecodedWitness<C::Primitives>,
+    ) -> Result<(Header, BridgeHashes), ClientError> {
+        witness.with_input(|input| self.execute(input))
+    }
+
     pub fn execute(
         &self,
         mut input: ClientExecutorInput<C::Primitives>,

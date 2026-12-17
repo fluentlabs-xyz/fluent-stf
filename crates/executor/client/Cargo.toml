@@ -58,3 +58,6 @@ fluentbase-runtime = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag
 fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v1.5.1", default-features = false}
 alloy-rlp.workspace = true
 
+
+# Immutable code handles for the opt-in v1 witness path; the legacy v107 executor remains intact.
+fluentbase-verified-runtime = { package = "fluentbase-runtime", git = "https://github.com/fluentlabs-xyz/fluentbase", rev = "cfea1af463bb9047fb0058295c514384b284da8c", version = "=1.5.2", default-features = false, features = ["std"] }

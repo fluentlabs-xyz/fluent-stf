@@ -13,3 +13,5 @@ pub mod tracking;
 mod into_primitives;
 
 pub use into_primitives::{BlockValidator, FromInput, IntoInput, IntoPrimitives};
+
+pub mod witness;

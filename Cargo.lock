@@ -4083,6 +4083,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "fluent-stf-benchmarks"
+version = "1.0.9"
+dependencies = [
+ "alloy-consensus 2.1.1",
+ "alloy-eips 2.1.1",
+ "alloy-network 2.1.1",
+ "alloy-primitives",
+ "alloy-rlp",
+ "alloy-signer 2.1.1",
+ "alloy-signer-local 2.1.1",
+ "anyhow",
+ "bincode 1.3.3",
+ "clap",
+ "fluent-stf-primitives",
+ "fluentbase-evm",
+ "fluentbase-sdk",
+ "fluentbase-types 1.5.1",
+ "hex",
+ "reth-chainspec",
+ "reth-ethereum-primitives",
+ "reth-evm",
+ "reth-primitives-traits",
+ "reth-trie",
+ "revm",
+ "rsp-client-executor",
+ "rsp-mpt",
+ "rwasm",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha2 0.10.9",
+ "sp1-sdk",
+ "tempfile",
+ "tokio",
+ "wat",
+]
+
+[[package]]
 name = "fluent-stf-primitives"
 version = "1.0.9"
 dependencies = [
@@ -4134,8 +4172,8 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "elliptic-curve",
- "fluentbase-runtime",
- "fluentbase-types",
+ "fluentbase-runtime 1.5.1",
+ "fluentbase-types 1.5.1",
  "tiny-keccak",
 ]
 
@@ -4164,7 +4202,7 @@ dependencies = [
  "alloy-primitives",
  "alloy-sol-types",
  "fluentbase-evm",
- "fluentbase-runtime",
+ "fluentbase-runtime 1.5.1",
  "fluentbase-sdk",
  "revm",
  "rwasm",
@@ -4179,7 +4217,28 @@ source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v1.5.1#8b0f50cc88
 dependencies = [
  "blake3",
  "bytemuck",
- "fluentbase-types",
+ "fluentbase-types 1.5.1",
+ "k256",
+ "metrics",
+ "num",
+ "p256",
+ "rwasm",
+ "schnellru",
+ "sha2 0.10.9",
+ "snowbridge-amcl",
+ "sp1-curves 5.2.4",
+ "tiny-keccak",
+ "wasmparser-nostd",
+]
+
+[[package]]
+name = "fluentbase-runtime"
+version = "1.5.2"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?rev=cfea1af463bb9047fb0058295c514384b284da8c#cfea1af463bb9047fb0058295c514384b284da8c"
+dependencies = [
+ "blake3",
+ "bytemuck",
+ "fluentbase-types 1.5.2",
  "k256",
  "metrics",
  "num",
@@ -4205,7 +4264,7 @@ dependencies = [
  "fluentbase-codec",
  "fluentbase-crypto",
  "fluentbase-sdk-derive",
- "fluentbase-types",
+ "fluentbase-types 1.5.1",
  "hashbrown 0.16.1",
  "rwasm",
  "spin 0.10.1",
@@ -4252,6 +4311,21 @@ dependencies = [
 name = "fluentbase-types"
 version = "1.5.1"
 source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v1.5.1#8b0f50cc8814b6e1dc68dce2fa6bbfa3740df446"
+dependencies = [
+ "alloy-primitives",
+ "bincode 2.0.1",
+ "byteorder",
+ "hashbrown 0.16.1",
+ "paste",
+ "rwasm",
+ "serde",
+ "strum_macros 0.27.2",
+]
+
+[[package]]
+name = "fluentbase-types"
+version = "1.5.2"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?rev=cfea1af463bb9047fb0058295c514384b284da8c#cfea1af463bb9047fb0058295c514384b284da8c"
 dependencies = [
  "alloy-primitives",
  "bincode 2.0.1",
@@ -8985,8 +9059,9 @@ dependencies = [
  "bincode 1.3.3",
  "fluent-stf-primitives",
  "fluentbase-revm",
- "fluentbase-runtime",
- "fluentbase-types",
+ "fluentbase-runtime 1.5.1",
+ "fluentbase-runtime 1.5.2",
+ "fluentbase-types 1.5.1",
  "itertools 0.13.0",
  "reth-chainspec",
  "reth-consensus",
