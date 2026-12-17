@@ -1,10 +1,9 @@
 #[cfg(not(test))]
 sp1_zkvm::entrypoint!(main);
 
-use rsp_client_executor::executor::EthClientExecutor;
 #[cfg(target_os = "zkvm")]
 use rsp_client_executor::executor::DESERIALZE_INPUTS;
-use rsp_client_executor::utils::profile_report;
+use rsp_client_executor::{executor::EthClientExecutor, utils::profile_report};
 
 use alloy_primitives::B256;
 use sha2::{Digest, Sha256};
@@ -30,7 +29,10 @@ pub fn main() {
             .with_limit(MAX_INPUT_SIZE);
 
         let exec_bytes = sp1_zkvm::io::read_vec();
-        let exec_input = opts.deserialize::<EthClientExecutorInput>(&exec_bytes).unwrap();
+        let exec_input = rsp_client_executor::witness::decode::<
+            rsp_client_executor::witness::EthPrimitives,
+        >(&exec_bytes)
+        .expect("invalid STF witness encoding");
 
         let blob_bytes = sp1_zkvm::io::read_vec();
         let blob_input = opts.deserialize::<BlobVerificationInput>(&blob_bytes).unwrap();
@@ -51,9 +53,8 @@ pub fn main() {
         executor.execute_witness(executor_input).expect("STF execution failed");
     let stf_block_hash = header.hash_slow();
 
-    // 3. Decanonicalize + brotli-decompress the blob AFTER STF: defers
-    //    decompression cost past any early STF panic and keeps the brotli-
-    //    output buffer out of the hottest allocation phase.
+    // 3. Decanonicalize + brotli-decompress the blob AFTER STF: defers decompression cost past any
+    //    early STF panic and keeps the brotli- output buffer out of the hottest allocation phase.
     {
         let decompressed = blob::decode_blob_payload(&blob_input.blobs).unwrap();
 
